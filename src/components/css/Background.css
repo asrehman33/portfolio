@@ -92,7 +92,7 @@
   }
   
 .background {
-    background-image: url('../../../public/picture/background_dark.jpg'); /* Remplacez par le chemin de votre image */
+    background-image: url('../../../public/images/background_dark.jpg'); /* Remplacez par le chemin de votre image */
     background-size: cover; /* Couvre toute la taille de l'écran */
     background-attachment: fixed; /* Reste fixe lors du défilement */
     background-position: center; /* Centre l'image */

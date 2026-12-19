@@ -1,46 +1,52 @@
-import React, { useEffect } from 'react';
-import Background from './BackgroundDarkd';
-import ContactLogo from './ContactLogo';
-import './css/Home.css';
-import MyNavbar from './Navbar';
+import React from 'react';
+import { Link } from 'react-router-dom';
 
-// npm install gh-pages --save-dev
-// npm run build
+const stack = ['C / C++', 'Qt', 'Python', 'Java', 'React', 'Symfony', 'SQL', 'Bash / Linux', 'Git', 'Networks', 'Cybersecurity', 'Project management', 'CI/CD', 'Docker', 'Agile / Scrum', 'LabVIEW'];
 
-const Home: React.FC = () => {
-    return (
-        <div className="home">
-            <div className='presentation'>
-                <img src={process.env.PUBLIC_URL + "/picture/photo.png"} alt="photo de profil" className='picture'/>
-                <div className='information'>
-                    <h1>Asad-ur Rehman</h1>
-                    <h2>Master's Student in Networks & Computer Science</h2>
-                    <h3>Enseirb-Matmeca / AeroDIODE</h3>
-                </div>
-            </div>
-            <div className="containerHome">
-                <div className="quiSuisJe">
-                    <h1>Who am I?</h1>
-                    <p>
-                        Hi! I'm <strong>Asad-ur Rehman</strong>. I'm enrolled in a three-year Master’s degree apprenticeship, alternating study periods at Enseirb-Matmeca Networks & Computer Science and work periods at AeroDIODE.
-                        Passionate about development, I'm always looking for new projects to work on.
-                        On this site, you'll find some of my personal and academic projects, as well as my contact information if you'd like to reach out to me.
-                    </p>
-                </div>
-                <div className="mesObjectifs">
-                    <h1>My goals</h1>
-                    <p>
-                        My goal is to build strong skills in computer networks and software development so I can grow as an engineer and contribute to innovative technical projects.
-                        To achieve this, I keep learning new technologies and work on different projects to improve my programming and problem-solving skills.
-                        I’m currently looking for a 12-week internship starting on June 27th, 2026, in either network engineering or software development.
-                    </p>
-                </div>
-            </div>
-
-            <ContactLogo />
-            <Background />
+const Home: React.FC = () => (
+  <>
+    <section className="hero">
+      <div className="hero-text">
+        <p className="hero-kicker">Available for a 12-week internship from May 24, 2027</p>
+        <h1 className="gradient-text">Asad-ur Rehman</h1>
+        <h2>Master's student in Networks & Computer Science</h2>
+        <p className="hero-sub">
+          I build software that controls real hardware: Qt interfaces and C drivers for optoelectronic products at
+          AeroDIODE, while studying at Enseirb-Matmeca.
+        </p>
+        <div className="actions">
+          <Link to="/experience" className="btn btn-primary">See my experience</Link>
+          <a href={process.env.PUBLIC_URL + '/pdf/Asad-ur_REHMAN_CV.pdf'} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">Download CV</a>
         </div>
-    );
-};
+      </div>
+      <img src={process.env.PUBLIC_URL + '/images/photo.png'} alt="Asad-ur Rehman" className="hero-photo" />
+    </section>
+
+    <section className="grid-2">
+      <article className="card">
+        <h2>About me</h2>
+        <p>
+          I'm in a three-year Master's apprenticeship, alternating between Enseirb-Matmeca (Networks & Computer Science)
+          and AeroDIODE (R&D, software development). I like projects where code meets the real world and I'm always
+          looking for new things to build.
+        </p>
+      </article>
+      <article className="card">
+        <h2>What I'm looking for</h2>
+        <p>
+          A 12-week internship in software engineering or network computing, starting May 24, 2027. I want to deepen
+          my skills in networks and software development and contribute to innovative technical projects.
+        </p>
+      </article>
+    </section>
+
+    <section>
+      <h2 className="section-title">Tech stack</h2>
+      <ul className="chips">
+        {stack.map((s) => <li key={s}>{s}</li>)}
+      </ul>
+    </section>
+  </>
+);
 
 export default Home;

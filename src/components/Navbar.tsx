@@ -1,37 +1,43 @@
-import React, { useState } from 'react';
-import { Navbar, Nav } from 'react-bootstrap';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import './css/Navbar.css';
 
-const MyNavbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const location = useLocation();
+const links = [
+  { to: '/', label: 'Home' },
+  { to: '/experience', label: 'Experience' },
+  { to: '/university-projects', label: 'Projects' },
+  { to: '/contact', label: 'Contact' },
+];
 
-  const handleToggle = () => {
-    setIsOpen(!isOpen);
-  };
+const MyNavbar: React.FC = () => {
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
 
-  const getLink = (path: string) => {
-    return `${path}`;
-  };
+  useEffect(() => {
+    setOpen(false);
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
-    <Navbar bg="dark" variant="dark" expand="lg" className='navbar'>
-      <Navbar.Brand as={Link} to={getLink("/")} className="brand-text">Asad-ur Rehman</Navbar.Brand>
-      <Navbar.Toggle 
-        aria-controls="basic-navbar-nav" 
-        className={`toggle-button ${isOpen ? 'active' : ''}`} 
-        onClick={handleToggle} 
-      />
-      <Navbar.Collapse id="basic-navbar-nav" className={`justify-content-center ${isOpen ? 'show' : ''}`}>
-        <Nav className={`navbar-links ${isOpen ? 'show' : ''}`}>
-          <Nav.Link as={Link} to={getLink("/")}>Home</Nav.Link>
-          <Nav.Link as={Link} to={getLink("/university-projects")}>University Projects</Nav.Link>
-          {/* <Nav.Link as={Link} to={getLink("/personal-projects")}>Projets personnels</Nav.Link> */}
-          <Nav.Link as={Link} to={getLink("/contact")}>Contact</Nav.Link>
-        </Nav>
-      </Navbar.Collapse>
-    </Navbar>
+    <header className="nav">
+      <div className="nav-inner">
+        <Link to="/" className="nav-brand">Asad-ur Rehman</Link>
+        <button
+          className="nav-toggle"
+          aria-label="Toggle menu"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          <span /><span /><span />
+        </button>
+        <nav className={`nav-links ${open ? 'open' : ''}`}>
+          {links.map((l) => (
+            <Link key={l.to} to={l.to} className={pathname === l.to ? 'active' : ''}>
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </header>
   );
 };
 

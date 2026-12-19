@@ -7,15 +7,15 @@ const ContactLogo: React.FC = () => {
             <div className="logo">
                 <a href="https://www.linkedin.com/in/asad-rehman-6a4393279/" className="icon" target="_blank" rel="noopener noreferrer">
                     <div className="circle"></div>
-                    <img src={process.env.PUBLIC_URL + "/picture/linkedin.png"} alt="logo"/>
+                    <img src={process.env.PUBLIC_URL + "/images/linkedin.png"} alt="logo"/>
                 </a>
                 <a href="https://github.com/asrehman33" className="icon" target="_blank" rel="noopener noreferrer">
                     <div className="circle"></div>
-                    <img src={process.env.PUBLIC_URL + "/picture/github.png"} alt="logo"/>
+                    <img src={process.env.PUBLIC_URL + "/images/github.png"} alt="logo"/>
                 </a>
                 <a href="mailto:formulaire" className="icon" target="_blank" rel="noopener noreferrer">
                     <div className="circle"></div>
-                    <img src={process.env.PUBLIC_URL + "/picture/email.png"} alt="logo email"/>
+                    <img src={process.env.PUBLIC_URL + "/images/email.png"} alt="logo email"/>
                 </a>
             </div>
         </div>

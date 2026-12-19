@@ -1,103 +1,52 @@
-import React, { useState, useEffect } from "react";
-import ContactLogo from './ContactLogo';
-import Background from "./BackgroundDarkd";
-import "./css/Contact.css";
+import React, { useState } from 'react';
+
+const newCaptcha = () => [Math.floor(Math.random() * 10), Math.floor(Math.random() * 10)];
 
 const Contact: React.FC = () => {
-  const [formData, setFormData] = useState({
-    nom: "",
-    email: "",
-    message: "",
-    securityAnswer: "" // Champ pour la réponse de sécurité
-  });
+  const [form, setForm] = useState({ nom: '', email: '', message: '', securityAnswer: '' });
+  const [[a, b], setCaptcha] = useState<number[]>(newCaptcha);
+  const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
 
-  const [num1, setNum1] = useState<number>(0);
-  const [num2, setNum2] = useState<number>(0);
+  const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
 
-  useEffect(() => {
-    // Générer deux nombres aléatoires lorsque le composant est monté
-    setNum1(Math.floor(Math.random() * 20));
-    setNum2(Math.floor(Math.random() * 20));
-  }, []);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData({
-      ...formData,
-      [name]: value
-    });
-  };
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
-    // Vérifier la réponse de sécurité
-    if (parseInt(formData.securityAnswer) !== num1 + num2) {
-      alert("Incorrect security answer. Please try again.");
+    if (parseInt(form.securityAnswer, 10) !== a + b) {
+      setStatus({ ok: false, text: 'Wrong answer to the security question. Try again.' });
       return;
     }
-
-    // URL de Formspree (remplacez par votre URL Formspree)
-    const formAction = 'https://formspree.io/f/xzbnpznz';
-
-    // Envoyer les données du formulaire à Formspree en utilisant Fetch
-    fetch(formAction, {
-      method: 'POST',
-      body: JSON.stringify(formData),
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      }
-    })
-    .then(response => response.json())
-    .then(data => {
-      console.log('Réponse de Formspree:', data);
-      alert('Your message has been sent successfully!');
-    })
-    .catch(error => {
-      console.error('Error sending form:', error);
-      alert('There was an error sending your message. Please try again later.');
-    });
-
-    // Réinitialise le formulaire après l'envoi
-    setFormData({
-      nom: "",
-      email: "",
-      message: "",
-      securityAnswer: ""
-    });
-
-    // Générer de nouveaux nombres aléatoires
-    setNum1(Math.floor(Math.random() * 10));
-    setNum2(Math.floor(Math.random() * 10));
+    try {
+      const res = await fetch('https://formspree.io/f/xzbnpznz', {
+        method: 'POST',
+        body: JSON.stringify(form),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error('Request failed');
+      setStatus({ ok: true, text: 'Message sent. I will get back to you soon.' });
+      setForm({ nom: '', email: '', message: '', securityAnswer: '' });
+      setCaptcha(newCaptcha());
+    } catch {
+      setStatus({ ok: false, text: 'Your message could not be sent. Try again later or email me directly.' });
+    }
   };
 
   return (
-    <div className="Contact">
-      <div className="containerContact">
-        <main>
-          <h1>Contact Me</h1>
-          <p>Feel free to reach out to me for any questions or proposals. I am open to collaboration and professional opportunities.</p>
-          <form id="contactForm" onSubmit={handleSubmit}>
-            <label htmlFor="nom">Name :</label>
-            <input type="text" id="nom" name="nom" required placeholder="Your name" value={formData.nom} onChange={handleChange} />
-
-            <label htmlFor="email">Email :</label>
-            <input type="email" id="email" name="email" required placeholder="Your email" value={formData.email} onChange={handleChange} />
-
-            <label htmlFor="message">Message :</label>
-            <textarea id="message" name="message" required placeholder="Your message" value={formData.message} onChange={handleChange}></textarea>
-
-            <label htmlFor="securityAnswer">What is {num1} + {num2} ?</label>
-            <input type="text" id="securityAnswer" name="securityAnswer" required placeholder="Your answer" value={formData.securityAnswer} onChange={handleChange} />
-
-            <button type="submit">Send</button>
-          </form>
-        </main>
-      </div>
-
-      <Background />
-      <ContactLogo />
+    <div className="contact">
+      <h1 className="page-title">Contact</h1>
+      <p className="lead">Questions, proposals or an internship opportunity? Write to me and I'll answer quickly.</p>
+      <form className="card form" onSubmit={onSubmit}>
+        <label htmlFor="nom">Name</label>
+        <input id="nom" name="nom" required placeholder="Your name" value={form.nom} onChange={onChange} />
+        <label htmlFor="email">Email</label>
+        <input id="email" type="email" name="email" required placeholder="you@example.com" value={form.email} onChange={onChange} />
+        <label htmlFor="message">Message</label>
+        <textarea id="message" name="message" rows={5} required placeholder="Your message" value={form.message} onChange={onChange} />
+        <label htmlFor="securityAnswer">What is {a} + {b}?</label>
+        <input id="securityAnswer" name="securityAnswer" inputMode="numeric" required placeholder="Your answer" value={form.securityAnswer} onChange={onChange} />
+        <button type="submit" className="btn btn-primary">Send message</button>
+        {status && <p role="status" className={status.ok ? 'msg ok' : 'msg err'}>{status.text}</p>}
+      </form>
     </div>
   );
 };
