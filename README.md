@@ -30,6 +30,12 @@ Your app is ready to be deployed!
 
 See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
+### `npm run deploy`
+
+Builds and publishes the app to the `gh-pages` branch on GitHub Pages. The `predeploy` script runs `npm run build` automatically.
+
+In the repository's **Settings → Pages**, configure GitHub Pages to deploy from the `gh-pages` branch and the root folder.
+
 ### `npm run eject`
 
 **Note: this is a one-way operation. Once you `eject`, you can’t go back!**
@@ -45,3 +51,4 @@ You don’t have to ever use `eject`. The curated feature set is suitable for sm
 You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
 To learn React, check out the [React documentation](https://reactjs.org/).
+
