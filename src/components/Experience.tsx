@@ -2,7 +2,7 @@ import React from 'react';
 
 const jobs = [
   {
-    role: 'R&D Apprenticeship in Software Development',
+    role: 'R&D Apprenticeship in Software Engineering',
     org: 'AeroDIODE',
     img: 'aerodiode',
     date: 'Sept 2025 – Aug 2028',

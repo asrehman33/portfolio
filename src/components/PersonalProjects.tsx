@@ -15,6 +15,7 @@ const PersonalProjects: React.FC = () => {
               <li>PDF.js</li>
               <li>pdf-lib</li>
               <li>JSZip</li>
+              <li>AI</li>
             </ul>
             <p>
               A React and TypeScript PDF editor that runs in the browser. Import and merge PDFs or images, reorder,
